@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ripasso avanzato — Indicativo, Congiuntivo, Condizionale | 19 agosto</title>
+<style>
+  :root{
+    --sun: #f4a94e;
+    --sea: #2a8f9d;
+    --sea-dark: #1c6873;
+    --sand: #fdf6ec;
+    --coral: #ef7a63;
+    --ink: #2c3e40;
+    --green: #6fae7d;
+    --purple: #8b6bab;
+    --card-shadow: 0 4px 14px rgba(28,104,115,0.12);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: 'Segoe UI', Verdana, sans-serif;
+    background: linear-gradient(180deg, #eaf6f6 0%, var(--sand) 320px);
+    color: var(--ink);
+    line-height:1.55;
+    padding-bottom: 60px;
+  }
+  header{
+    background: linear-gradient(120deg, var(--sea) 0%, var(--sea-dark) 100%);
+    color: white;
+    padding: 30px 20px 40px;
+    text-align:center;
+  }
+  header h1{ margin:0 0 6px; font-size:1.7em; }
+  header p{ margin:4px 0; opacity:0.95; font-size:1em; }
+  .toolbelt{
+    max-width: 780px;
+    margin: -22px auto 26px;
+    padding: 12px 16px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: var(--card-shadow);
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    align-items:center;
+  }
+  .toolbelt span.label{ font-size:0.8em; color:#7a8a8c; margin-right:4px; }
+  .toolbelt a{
+    text-decoration:none;
+    font-size:0.82em;
+    color: white;
+    background: var(--purple);
+    padding: 7px 14px;
+    border-radius: 16px;
+    font-weight:600;
+  }
+  .toolbelt a:hover{ background: #714f92; }
+  main{ max-width: 780px; margin: 0 auto; padding: 0 18px; }
+  .stage-label{
+    max-width:780px;
+    margin: 26px auto 6px;
+    padding: 0 18px;
+    font-size:0.78em;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color: var(--sea-dark);
+    font-weight:700;
+    opacity:0.75;
+  }
+  section{
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 22px;
+    padding: 22px 24px 18px;
+    scroll-margin-top: 16px;
+  }
+  section.stage-anchor{ margin-bottom: 10px; }
+  h2{
+    color: var(--sea-dark);
+    font-size: 1.25em;
+    margin-top: 0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  h2 .num{
+    background: var(--sea);
+    color:white;
+    width:30px; height:30px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.68em;
+    flex-shrink:0;
+  }
+  .intro-text{ font-size:0.94em; color:#4a5a5c; margin-top:2px; }
+  .bridge-text{
+    background: #fff8ec;
+    border: 1px dashed var(--sun);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size:0.92em;
+    color:#6b5730;
+    margin: 4px 0 16px;
+  }
+
+  details.ref{
+    background: #f2f9f7;
+    border-radius: 10px;
+    margin: 12px 0;
+    border: 1px solid #dceceb;
+  }
+  details.ref.purple{ background: #f6f1fa; border-color: #e3d8ee; }
+  details.ref summary{
+    cursor:pointer;
+    padding: 11px 16px;
+    font-weight:600;
+    color: var(--sea-dark);
+    font-size:0.94em;
+    list-style: none;
+    display:flex; align-items:center; gap:8px;
+  }
+  details.ref.purple summary{ color: var(--purple); }
+  details.ref summary::-webkit-details-marker{ display:none; }
+  details.ref summary::before{ content: "▸"; transition: transform 0.15s; font-size:0.85em; }
+  details.ref[open] summary::before{ transform: rotate(90deg); }
+  details.ref .ref-body{ padding: 4px 16px 14px; }
+
+  table.mini{ width:100%; border-collapse: collapse; margin-top:6px; font-size:0.88em; }
+  table.mini th, table.mini td{ border: 1px solid #dbe9e8; padding: 5px 8px; text-align:left; }
+  table.mini th{ background: #e3f2f0; color: var(--sea-dark); }
+  .irregular-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .irregular-tags span{
+    background: #fff0e0; color: #a56418;
+    border-radius: 10px; padding: 3px 10px;
+    font-size:0.8em; font-weight:600;
+  }
+
+  .exercise-block{
+    background: #fffaf3; border: 1px solid #f1ddb8;
+    border-radius: 10px; padding: 14px 18px; margin: 12px 0;
+  }
+  .exercise-block h4{ margin:0 0 10px; color: var(--coral); font-size:0.94em; }
+  .exercise-block ol, .exercise-block ul{ margin:0; padding-left: 22px; }
+  .exercise-block li{ margin-bottom: 8px; }
+  details.answer{ display:inline-block; margin-left: 8px; }
+  details.answer summary{
+    cursor:pointer; color: var(--sea); font-weight:600;
+    font-size:0.85em; display:inline;
+  }
+  details.answer[open] summary{ color: var(--coral); }
+  .answer-text{
+    background: #eafaf0; border-radius: 6px; padding: 2px 8px;
+    margin-left: 4px; font-weight:600; color: var(--green);
+  }
+  .oral-prompt{
+    background: linear-gradient(135deg, #fff0ec, #ffe6de);
+    border-left: 5px solid var(--coral);
+    border-radius: 10px; padding: 13px 18px; margin: 12px 0;
+  }
+  .oral-prompt h4{ margin:0 0 8px; color: var(--coral); font-size: 0.94em; }
+  .quickfire{
+    background: #eef7f4; border-left: 5px solid var(--green);
+    border-radius: 10px; padding: 13px 18px; margin: 0 0 14px;
+  }
+  .quickfire h4{ margin:0 0 8px; color: var(--green); font-size:0.96em; }
+  .link-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 12px; }
+  .link-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    background: var(--sea); color:white; text-decoration:none;
+    padding: 8px 15px; border-radius: 24px; font-size:0.83em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .link-btn:hover{ background: var(--sea-dark); transform: translateY(-1px); }
+  .link-btn.alt{ background: var(--coral); }
+  .link-btn.alt:hover{ background: #d9634c; }
+  .link-btn.purple{ background: var(--purple); }
+  .link-btn.purple:hover{ background: #714f92; }
+  .link-btn.green{ background: var(--green); }
+  .link-btn.green:hover{ background: #5a9268; }
+
+  .final-speaking{ background: linear-gradient(135deg, #fdf6ec, #f3ebd8); }
+  .cards-grid{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin: 14px 0;
+  }
+  .topic-card{
+    background: white; border: 2px solid #e6d9b8; border-radius: 12px;
+    padding: 14px; text-align:center; font-size:0.86em;
+    color: var(--sea-dark); font-weight:600;
+  }
+  .topic-card span{ display:block; font-size:1.5em; margin-bottom:6px; }
+  .timer-box{
+    background: var(--sea-dark); color:white; border-radius: 14px;
+    padding: 20px; text-align:center; margin-top: 16px;
+  }
+  .timer-display{ font-size: 2.5em; font-weight:bold; margin: 8px 0; font-variant-numeric: tabular-nums; }
+  .timer-btns button{
+    background: var(--sun); border:none; color: var(--ink);
+    padding: 9px 18px; border-radius: 20px; font-weight:600;
+    margin: 0 5px; cursor:pointer; font-size:0.9em;
+  }
+  .timer-btns button:hover{ filter: brightness(1.08); }
+  footer{ text-align:center; color: #7a8a8c; font-size:0.85em; margin-top: 20px; padding: 0 20px; }
+  .arrow-divider{ text-align:center; color: var(--sun); font-size:1.3em; margin: -8px 0 4px; }
+
+  .union-box{
+    background: linear-gradient(135deg, #f6f1fa, #eef2fb);
+    border: 2px solid #d8c8ea;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 14px 0;
+    text-align:center;
+  }
+  .union-box .plus{
+    font-size:1.6em;
+    color: var(--purple);
+    margin: 4px 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧭 Ripasso avanzato — Tutti i modi verbali</h1>
+  <p>19 agosto · dall'indicativo al periodo ipotetico, con tanti irregolari</p>
+</header>
+
+<div class="toolbelt">
+  <span class="label">Risorse rapide:</span>
+  <a href="#ref-coniugazioni">📐 Tabelle di coniugazione</a>
+  <a href="#ref-lessico">📚 Lessico utile</a>
+</div>
+
+<main>
+
+  <section>
+    <h2><span class="num">🗺️</span> Il percorso di oggi</h2>
+    <p class="intro-text">Andiamo dal più concreto al più astratto: prima i fatti (<b>indicativo</b>), poi le opinioni (<b>congiuntivo</b>), poi le ipotesi e la cortesia (<b>condizionale</b>) — e alla fine vediamo come <b>congiuntivo e condizionale lavorano insieme</b> nel periodo ipotetico, che è dove li userai più spesso nella conversazione reale.</p>
+    <table class="mini">
+      <tr><th>Modo</th><th>Tempo</th><th>Uso in breve</th></tr>
+      <tr><td rowspan="5"><b>Indicativo</b><br><span style="font-weight:400; font-size:0.85em; color:#7a8a8c;">(i fatti)</span></td><td>Passato prossimo</td><td>evento passato concluso</td></tr>
+      <tr><td>Imperfetto</td><td>descrizioni, abitudini passate</td></tr>
+      <tr><td>Trapassato prossimo</td><td>"il passato del passato"</td></tr>
+      <tr><td>Futuro semplice</td><td>previsioni, progetti, promesse</td></tr>
+      <tr><td>Futuro anteriore</td><td>azione futura conclusa <i>prima</i> di un'altra azione futura</td></tr>
+      <tr><td rowspan="2"><b>Congiuntivo</b><br><span style="font-weight:400; font-size:0.85em; color:#7a8a8c;">(le opinioni)</span></td><td>Presente</td><td>opinioni, dubbi, desideri (dopo "che")</td></tr>
+      <tr><td>Imperfetto</td><td>soprattutto nel periodo ipotetico</td></tr>
+      <tr><td rowspan="2"><b>Condizionale</b><br><span style="font-weight:400; font-size:0.85em; color:#7a8a8c;">(le ipotesi)</span></td><td>Presente</td><td>cortesia, consiglio, desiderio</td></tr>
+      <tr><td>Passato</td><td>desiderio non realizzato</td></tr>
+      <tr><td colspan="2"><b>Periodo ipotetico</b></td><td>congiuntivo imperfetto + condizionale presente, nella stessa frase</td></tr>
+    </table>
+
+    <details class="ref" id="ref-coniugazioni">
+      <summary>📐 Apri le tabelle di coniugazione (parlare / prendere / dormire) — tutti i modi</summary>
+      <div class="ref-body">
+        <p style="font-size:0.88em; color:#5a6a6c;">Tienile a portata di mano durante gli esercizi.</p>
+
+        <p style="margin:10px 0 2px; font-weight:600; color:var(--sea-dark); font-size:0.9em;">Imperfetto</p>
+        <table class="mini">
+          <tr><th></th><th>-ARE</th><th>-ERE</th><th>-IRE</th></tr>
+          <tr><td>io</td><td>parlavo</td><td>prendevo</td><td>dormivo</td></tr>
+          <tr><td>tu</td><td>parlavi</td><td>prendevi</td><td>dormivi</td></tr>
+          <tr><td>lui/lei</td><td>parlava</td><td>prendeva</td><td>dormiva</td></tr>
+          <tr><td>noi</td><td>parlavamo</td><td>prendevamo</td><td>dormivamo</td></tr>
+          <tr><td>voi</td><td>parlavate</td><td>prendevate</td><td>dormivate</td></tr>
+          <tr><td>loro</td><td>parlavano</td><td>prendevano</td><td>dormivano</td></tr>
+        </table>
+
+        <p style="margin:14px 0 2px; font-weight:600; color:var(--sea-dark); font-size:0.9em;">Passato prossimo (participio regolare)</p>
+        <table class="mini">
+          <tr><th></th><th>-ARE → -ato</th><th>-ERE → -uto</th><th>-IRE → -ito</th></tr>
+          <tr><td>io</td><td>ho parlato</td><td>ho preso*</td><td>ho dormito</td></tr>
+          <tr><td>tu</td><td>hai parlato</td><td>hai preso*</td><td>hai dormito</td></tr>
+          <tr><td>noi</td><td>abbiamo parlato</td><td>abbiamo preso*</td><td>abbiamo dormito</td></tr>
+        </table>
+        <p style="font-size:0.82em; color:#8a8a8a;">*"prendere" è irregolare (preso); il participio regolare in -ERE sarebbe "-uto" (es. temuto, venduto).</p>
+
+        <p style="margin:14px 0 2px; font-weight:600; color:var(--sea-dark); font-size:0.9em;">Futuro semplice</p>
+        <table class="mini">
+          <tr><th></th><th>-ARE</th><th>-ERE</th><th>-IRE</th></tr>
+          <tr><td>io</td><td>parlerò</td><td>prenderò</td><td>dormirò</td></tr>
+          <tr><td>tu</td><td>parlerai</td><td>prenderai</td><td>dormirai</td></tr>
+          <tr><td>lui/lei</td><td>parlerà</td><td>prenderà</td><td>dormirà</td></tr>
+          <tr><td>noi</td><td>parleremo</td><td>prenderemo</td><td>dormiremo</td></tr>
+          <tr><td>voi</td><td>parlerete</td><td>prenderete</td><td>dormirete</td></tr>
+          <tr><td>loro</td><td>parleranno</td><td>prenderanno</td><td>dormiranno</td></tr>
+        </table>
+
+        <p style="margin:14px 0 2px; font-weight:600; color:var(--sea-dark); font-size:0.9em;">Futuro anteriore (futuro di essere/avere + participio)</p>
+        <table class="mini">
+          <tr><th></th><th>-ARE</th><th>-ERE</th><th>-IRE</th></tr>
+          <tr><td>io</td><td>avrò parlato</td><td>avrò preso</td><td>avrò dormito</td></tr>
+          <tr><td>tu</td><td>avrai parlato</td><td>avrai preso</td><td>avrai dormito</td></tr>
+          <tr><td>noi</td><td>avremo parlato</td><td>avremo preso</td><td>avremo dormito</td></tr>
+        </table>
+        <p style="font-size:0.82em; color:#8a8a8a;">Con i verbi di movimento: sarò andato/a, sarai partito/a...</p>
+
+        <p style="margin:14px 0 2px; font-weight:600; color:var(--purple); font-size:0.9em;">Congiuntivo presente</p>
+        <table class="mini">
+          <tr><th></th><th>-ARE</th><th>-ERE</th><th>-IRE</th></tr>
+          <tr><td>che io/tu/lui</td><td>parli</td><td>prenda</td><td>dorma</td></tr>
+          <tr><td>che noi</td><td>parliamo</td><td>prendiamo</td><td>dormiamo</td></tr>
+          <tr><td>che voi</td><td>parliate</td><td>prendiate</td><td>dormiate</td></tr>
+          <tr><td>che loro</td><td>parlino</td><td>prendano</td><td>dormano</td></tr>
+        </table>
+
+        <p style="margin:14px 0 2px; font-weight:600; color:var(--purple); font-size:0.9em;">Congiuntivo imperfetto</p>
+        <table class="mini">
+          <tr><th></th><th>-ARE</th><th>-ERE</th><th>-IRE</th></tr>
+          <tr><td>che io/tu</td><td>parlassi</td><td>prendessi</td><td>dormissi</td></tr>
+          <tr><td>che lui/lei</td><td>parlasse</td><td>prendesse</td><td>dormisse</td></tr>
+          <tr><td>che noi</td><td>parlassimo</td><td>prendessimo</td><td>dormissimo</td></tr>
+          <tr><td>che loro</td><td>parlassero</td><td>prendessero</td><td>dormissero</td></tr>
+        </table>
+
+        <p style="margin:14px 0 2px; font-weight:600; color:var(--sea-dark); font-size:0.9em;">Condizionale presente</p>
+        <table class="mini">
+          <tr><th></th><th>-ARE</th><th>-ERE</th><th>-IRE</th></tr>
+          <tr><td>io</td><td>parlerei</td><td>prenderei</td><td>dormirei</td></tr>
+          <tr><td>tu</td><td>parleresti</td><td>prenderesti</td><td>dormiresti</td></tr>
+          <tr><td>lui/lei</td><td>parlerebbe</td><td>prenderebbe</td><td>dormirebbe</td></tr>
+          <tr><td>noi</td><td>parleremmo</td><td>prenderemmo</td><td>dormiremmo</td></tr>
+          <tr><td>loro</td><td>parlerebbero</td><td>prenderebbero</td><td>dormirebbero</td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <p class="stage-label">Tappa 1 — I fatti</p>
+
+  <section>
+    <h2><span class="num">1</span> Indicativo: il passato (passato prossimo, imperfetto, trapassato)</h2>
+
+    <div class="quickfire">
+      <h4>⚡ Completa: passato prossimo o imperfetto?</h4>
+      <ol style="margin:0; padding-left:20px;">
+        <li>Quando ______ (essere) piccolo, ______ (giocare) sempre in giardino.
+          <details class="answer"><summary>risposta</summary><span class="answer-text">ero / giocavo</span></details>
+        </li>
+        <li>Ieri sera ______ (noi - vedere) un film bellissimo.
+          <details class="answer"><summary>risposta</summary><span class="answer-text">abbiamo visto</span></details>
+        </li>
+      </ol>
+    </div>
+
+    <p class="intro-text"><b>Passato prossimo</b> → evento concluso. <b>Imperfetto</b> → sfondo/abitudine. <b>Trapassato prossimo</b> → il "passato del passato": un evento successo <i>prima</i> di un altro momento passato.</p>
+
+    <details class="ref">
+      <summary>Participi passati irregolari più comuni</summary>
+      <div class="ref-body">
+        <div class="irregular-tags">
+          <span>fare → fatto</span><span>dire → detto</span><span>vedere → visto</span>
+          <span>scrivere → scritto</span><span>leggere → letto</span><span>aprire → aperto</span>
+          <span>chiudere → chiuso</span><span>decidere → deciso</span><span>prendere → preso</span>
+          <span>rimanere → rimasto</span><span>nascere → nato</span><span>morire → morto</span>
+          <span>vivere → vissuto</span><span>chiedere → chiesto</span><span>rispondere → risposto</span>
+          <span>mettere → messo</span><span>rompere → rotto</span><span>scegliere → scelto</span>
+          <span>venire → venuto</span><span>spendere → speso</span>
+        </div>
+      </div>
+    </details>
+
+    <div class="exercise-block">
+      <h4>✏️ Trapassato prossimo — completa</h4>
+      <p style="font-style:italic;">"Quando siamo arrivati al cinema, il film era già ______ (1 - iniziare). Peccato, avevamo ______ (2 - decidere) di vedere l'inizio!"</p>
+      <details class="answer"><summary>risposte</summary><span class="answer-text">1. iniziato — 2. deciso</span></details>
+    </div>
+
+    <div class="oral-prompt">
+      <h4>🗣 Parliamone</h4>
+      <p>Racconta un ricordo d'infanzia: sfondo con l'<b>imperfetto</b>, un evento preciso con il <b>passato prossimo</b>. Prova anche il <b>trapassato prossimo</b> se riesci.</p>
+    </div>
+
+    <div class="link-row">
+      <a class="link-btn" href="https://wordwall.net/resource/100566532/limperfetto-o-passato-prossimo" target="_blank">🧠 Quiz — imperfetto/passato prossimo</a>
+      <a class="link-btn purple" href="https://wordwall.net/it/resource/56733933/italiano-l2-ls/il-participio-passato-dei-verbi-irregolari" target="_blank">📝 Quiz — participi irregolari</a>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> Indicativo: il futuro (semplice e anteriore)</h2>
+
+    <div class="quickfire">
+      <h4>⚡ Abbina il verbo alla radice futura</h4>
+      <p>rimanere → ______ <details class="answer"><summary>risposta</summary><span class="answer-text">rimarr-</span></details> · venire → ______ <details class="answer"><summary>risposta</summary><span class="answer-text">verr-</span></details></p>
+    </div>
+
+    <p class="intro-text">Stesse terminazioni regolari, cambia solo la radice. Il <b>futuro anteriore</b> (futuro di essere/avere + participio) segnala un'azione futura già conclusa quando ne succede un'altra: <i>Quando avrò finito, ti chiamerò.</i> — la stessa logica del trapassato prossimo, ma spostata nel futuro.</p>
+
+    <details class="ref">
+      <summary>Radici irregolari più comuni</summary>
+      <div class="ref-body">
+        <div class="irregular-tags">
+          <span>essere → sarò</span><span>avere → avrò</span><span>andare → andrò</span>
+          <span>fare → farò</span><span>dare → darò</span><span>stare → starò</span>
+          <span>dovere → dovrò</span><span>potere → potrò</span><span>sapere → saprò</span>
+          <span>vedere → vedrò</span><span>vivere → vivrò</span><span>venire → verrò</span>
+          <span>volere → vorrò</span><span>rimanere → rimarrò</span><span>tenere → terrò</span>
+          <span>bere → berrò</span>
+        </div>
+      </div>
+    </details>
+
+    <div class="exercise-block">
+      <h4>✏️ Futuro anteriore — completa</h4>
+      <ol>
+        <li>Quando ______ (io - finire) di lavorare, ti ______ (chiamare).
+          <details class="answer"><summary>risposta</summary><span class="answer-text">avrò finito / chiamerò</span></details>
+        </li>
+        <li>Appena ______ (loro - arrivare), inizieremo a cena.
+          <details class="answer"><summary>risposta</summary><span class="answer-text">saranno arrivati</span></details>
+        </li>
+      </ol>
+    </div>
+
+    <div class="oral-prompt">
+      <h4>🗣 Parliamone</h4>
+      <p>Parla dei tuoi progetti per i prossimi cinque anni (futuro semplice). Poi prova: <i>"Quando avrò..., allora..."</i> (futuro anteriore).</p>
+    </div>
+
+    <div class="link-row">
+      <a class="link-btn" href="https://wordwall.net/it/resource/94099717/futuro-semplice-verbi-irregolari" target="_blank">✍️ Cloze — futuro irregolare</a>
+    </div>
+  </section>
+
+  <p class="stage-label">Tappa 2 — Le opinioni</p>
+
+  <section>
+    <h2><span class="num">3</span> Congiuntivo: il modo del dubbio e dell'opinione</h2>
+
+    <div class="quickfire">
+      <h4>⚡ Indicativo o congiuntivo?</h4>
+      <p>"So che tu hai ragione" vs "Penso che tu ______ ragione" — quale cambia e perché?
+        <details class="answer"><summary>risposta</summary><span class="answer-text">"abbia" — perché "penso" esprime un'opinione, non una certezza come "so"</span></details>
+      </p>
+    </div>
+
+    <p class="intro-text">Dopo <i>che</i> con opinioni, dubbi, desideri: <i>penso che..., spero che..., non credo che...</i> Il congiuntivo dice "non ne sono certo al 100%", a differenza dell'indicativo che afferma un fatto.</p>
+
+    <details class="ref purple">
+      <summary>Verbi irregolari chiave (presente / imperfetto)</summary>
+      <div class="ref-body">
+        <table class="mini">
+          <tr><th>Verbo</th><th>Cong. presente</th><th>Cong. imperfetto</th></tr>
+          <tr><td>essere</td><td>sia</td><td>fossi</td></tr>
+          <tr><td>avere</td><td>abbia</td><td>avessi</td></tr>
+          <tr><td>andare</td><td>vada</td><td>andassi</td></tr>
+          <tr><td>fare</td><td>faccia</td><td>facessi</td></tr>
+          <tr><td>dire</td><td>dica</td><td>dicessi</td></tr>
+          <tr><td>potere / dovere / volere</td><td>possa / debba / voglia</td><td>potessi / dovessi / volessi</td></tr>
+          <tr><td>venire / sapere / dare / stare</td><td>venga / sappia / dia / stia</td><td>venissi / sapessi / dessi / stessi</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <div class="exercise-block">
+      <h4>✏️ Congiuntivo presente</h4>
+      <ol>
+        <li>Penso che tu ______ (avere) ragione.
+          <details class="answer"><summary>risposta</summary><span class="answer-text">abbia</span></details>
+        </li>
+        <li>Non credo che lei ______ (sapere) la verità.
+          <details class="answer"><summary>risposta</summary><span class="answer-text">sappia</span></details>
+        </li>
+      </ol>
+    </div>
+
+    <div class="oral-prompt">
+      <h4>🗣 Parliamone</h4>
+      <p>Esprimi tre opinioni personali con <i>Penso che..., Non credo che..., È importante che...</i></p>
+    </div>
+
+    <div class="link-row">
+      <a class="link-btn purple" href="https://wordwall.net/it/resource/72005214/verbi-irregolari-congiuntivo-presente" target="_blank">🧠 Quiz — congiuntivo irregolare</a>
+      <a class="link-btn purple" href="https://wordwall.net/resource/81567255/italiano/congiuntivo-verbi-irregolari" target="_blank">🧠 Quiz 2 — congiuntivo</a>
+    </div>
+  </section>
+
+  <p class="stage-label">Tappa 3 — Le ipotesi e la cortesia</p>
+
+  <section>
+    <h2><span class="num">4</span> Condizionale: il modo della cortesia e del desiderio</h2>
+
+    <div class="quickfire">
+      <h4>⚡ Perché usiamo il condizionale qui?</h4>
+      <p>"Voglio un caffè" vs "Vorrei un caffè" — qual è più cortese e perché?
+        <details class="answer"><summary>risposta</summary><span class="answer-text">"Vorrei" — il condizionale addolcisce la richiesta, la rende meno diretta</span></details>
+      </p>
+    </div>
+
+    <p class="intro-text">Stessa radice irregolare del futuro + terminazioni proprie. Usi: <b>cortesia</b> (vorrei, potresti), <b>consiglio</b> (dovresti), <b>desiderio</b>. Il <b>passato</b> (avrei voluto, sarei andato/a) parla di desideri non realizzati.</p>
+
+    <div class="exercise-block">
+      <h4>✏️ Condizionale presente</h4>
+      <ol>
+        <li>______ (io - volere) un bicchiere d'acqua, per favore.
+          <details class="answer"><summary>risposta</summary><span class="answer-text">Vorrei</span></details>
+        </li>
+        <li>Al posto tuo, io non ______ (fare) quella scelta.
+          <details class="answer"><summary>risposta</summary><span class="answer-text">farei</span></details>
+        </li>
+      </ol>
+    </div>
+
+    <div class="exercise-block">
+      <h4>✏️ Condizionale passato</h4>
+      <p>"______ (io - volere) venire alla tua festa, ma non ho potuto."
+        <details class="answer"><summary>risposta</summary><span class="answer-text">Avrei voluto</span></details>
+      </p>
+    </div>
+
+    <div class="oral-prompt">
+      <h4>🗣 Parliamone</h4>
+      <p>Dai tre consigli a un amico immaginario (<i>Al posto tuo... / Dovresti... / Io farei...</i>). Poi racconta qualcosa che avresti voluto fare ma non hai fatto.</p>
+    </div>
+
+    <div class="link-row">
+      <a class="link-btn alt" href="https://wordwall.net/resource/91171103/condizionale-presente-verbi-irregolari" target="_blank">🧠 Quiz — condizionale irregolare</a>
+    </div>
+  </section>
+
+  <p class="stage-label">Tappa 4 — Dove si incontrano</p>
+
+  <section>
+    <h2><span class="num">5</span> Il periodo ipotetico — congiuntivo e condizionale insieme</h2>
+
+    <div class="union-box">
+      <div>SE + <b>congiuntivo imperfetto</b></div>
+      <div class="plus">+</div>
+      <div><b>condizionale presente</b></div>
+      <p style="margin:10px 0 0; font-size:0.9em; color:#5a4a70;">Es. <i>Se avessi più tempo, viaggerei di più.</i><br>Un'ipotesi possibile ma non reale al momento.</p>
+    </div>
+
+    <p class="intro-text">È qui che i due modi visti prima lavorano davvero insieme: il <b>congiuntivo</b> nella parte "se..." esprime l'ipotesi, il <b>condizionale</b> nella conseguenza esprime cosa succederebbe. Esiste anche una versione al passato (per ipotesi ormai impossibili): <i>Se avessi studiato di più, avrei passato l'esame</i> (congiuntivo trapassato + condizionale passato) — la riconoscerai ma oggi ci concentriamo sulla versione più comune.</p>
+
+    <div class="quickfire">
+      <h4>⚡ Completa il periodo ipotetico</h4>
+      <p>"Se io ______ (avere) più tempo, ______ (viaggiare) di più."
+        <details class="answer"><summary>risposta</summary><span class="answer-text">avessi / viaggerei</span></details>
+      </p>
+    </div>
+
+    <div class="exercise-block">
+      <h4>✏️ Costruisci la frase completa</h4>
+      <ol>
+        <li>Se ______ (io - potere), mi ______ (trasferire) in un'altra città.
+          <details class="answer"><summary>risposta</summary><span class="answer-text">potessi / trasferirei</span></details>
+        </li>
+        <li>Se tu mi ______ (chiedere) aiuto, io ti ______ (aiutare) subito.
+          <details class="answer"><summary>risposta</summary><span class="answer-text">chiedessi / aiuterei</span></details>
+        </li>
+      </ol>
+    </div>
+
+    <div class="oral-prompt">
+      <h4>🗣 Parliamone</h4>
+      <p>Completa liberamente: <i>"Se vincessi alla lotteria..."</i>, <i>"Se potessi vivere in un altro paese..."</i>, <i>"Se fossi il capo della mia azienda..."</i> — usa sempre congiuntivo imperfetto + condizionale presente insieme.</p>
+    </div>
+  </section>
+
+  <div class="arrow-divider">↓</div>
+
+  <section>
+    <h2><span class="num">📌</span> Confronto lampo: 6 verbi, tutti i modi</h2>
+    <table class="mini">
+      <tr><th>Verbo</th><th>Pass. pross.</th><th>Imperf.</th><th>Futuro</th><th>Fut. anteriore</th><th>Cong. pres.</th><th>Condiz.</th></tr>
+      <tr><td><b>essere</b></td><td>sono stato/a</td><td>ero</td><td>sarò</td><td>sarò stato/a</td><td>sia</td><td>sarei</td></tr>
+      <tr><td><b>avere</b></td><td>ho avuto</td><td>avevo</td><td>avrò</td><td>avrò avuto</td><td>abbia</td><td>avrei</td></tr>
+      <tr><td><b>andare</b></td><td>sono andato/a</td><td>andavo</td><td>andrò</td><td>sarò andato/a</td><td>vada</td><td>andrei</td></tr>
+      <tr><td><b>fare</b></td><td>ho fatto</td><td>facevo</td><td>farò</td><td>avrò fatto</td><td>faccia</td><td>farei</td></tr>
+      <tr><td><b>dire</b></td><td>ho detto</td><td>dicevo</td><td>dirò</td><td>avrò detto</td><td>dica</td><td>direi</td></tr>
+      <tr><td><b>venire</b></td><td>sono venuto/a</td><td>venivo</td><td>verrò</td><td>sarò venuto/a</td><td>venga</td><td>verrei</td></tr>
+    </table>
+  </section>
+
+  <div class="arrow-divider">↓</div>
+
+  <section id="finale" class="final-speaking">
+    <h2><span class="num">🗣</span> Gran finale — conversazione a catena</h2>
+
+    <div class="cards-grid">
+      <div class="topic-card"><span>👶</span>Com'eri da bambino/a? <br>(imperfetto)</div>
+      <div class="topic-card"><span>🎉</span>L'ultimo weekend <br>(passato prossimo)</div>
+      <div class="topic-card"><span>🔮</span>I tuoi progetti futuri <br>(futuro semplice)</div>
+      <div class="topic-card"><span>⏰</span>"Quando avrò..." <br>(futuro anteriore)</div>
+      <div class="topic-card"><span>🤔</span>Cosa pensi della tecnologia? <br>(congiuntivo)</div>
+      <div class="topic-card"><span>💬</span>Un consiglio per un amico <br>(condizionale)</div>
+      <div class="topic-card"><span>🌍</span>Se vincessi alla lotteria... <br>(periodo ipotetico)</div>
+    </div>
+
+    <p class="intro-text">Pesca una carta, parla per 1-2 minuti nel tempo/modo indicato, poi passa la mano. Prova a inserire almeno un connettivo dal riquadro qui sotto.</p>
+
+    <details class="ref" id="ref-lessico">
+      <summary>📚 Apri il lessico utile (connettivi, opinioni, frasi tipiche)</summary>
+      <div class="ref-body">
+        <p style="margin:8px 0 2px; font-weight:600; color:var(--sea-dark); font-size:0.88em;">⏳ Marcatori temporali</p>
+        <div class="irregular-tags">
+          <span>da piccolo/a</span><span>una volta</span><span>l'anno scorso</span><span>appena</span>
+          <span>a un certo punto</span><span>tra qualche anno</span><span>prima o poi</span><span>fra poco</span>
+        </div>
+
+        <p style="margin:12px 0 2px; font-weight:600; color:var(--purple); font-size:0.88em;">💭 Esprimere un'opinione</p>
+        <div class="irregular-tags">
+          <span>secondo me</span><span>a mio parere</span><span>penso che...</span><span>credo che...</span>
+          <span>non credo che...</span><span>mi sembra che...</span><span>è importante che...</span>
+        </div>
+
+        <p style="margin:12px 0 2px; font-weight:600; color:var(--sea-dark); font-size:0.88em;">🗨️ Connettivi</p>
+        <table class="mini">
+          <tr><th>Funzione</th><th>Parole</th></tr>
+          <tr><td>Contrastare</td><td>ma, però, invece, al contrario, mentre, anzi</td></tr>
+          <tr><td>Concludere</td><td>quindi, perciò, dunque, allora</td></tr>
+          <tr><td>Sequenza</td><td>prima, poi, dopo, infine, nel frattempo</td></tr>
+          <tr><td>Aggiungere</td><td>inoltre, in più, e poi</td></tr>
+        </table>
+
+        <p style="margin:12px 0 2px; font-weight:600; color:var(--coral); font-size:0.88em;">💬 Consigli e contrasto</p>
+        <div class="irregular-tags">
+          <span>dovresti proprio...</span><span>al posto tuo...</span><span>se fossi in te...</span>
+          <span>invece di...</span><span>anche se...</span><span>a dire il vero...</span><span>comunque sia...</span>
+        </div>
+      </div>
+    </details>
+
+    <div class="timer-box">
+      <div>⏱️ Timer speaking</div>
+      <div class="timer-display" id="timerDisplay">02:00</div>
+      <div class="timer-btns">
+        <button onclick="startTimer()">Avvia</button>
+        <button onclick="pauseTimer()">Pausa</button>
+        <button onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Buona lezione! A presto 👋</p>
+</footer>
+
+<script>
+  let totalSeconds = 120;
+  let remaining = totalSeconds;
+  let timerInterval = null;
+
+  function updateDisplay(){
+    const m = Math.floor(remaining/60).toString().padStart(2,'0');
+    const s = (remaining%60).toString().padStart(2,'0');
+    document.getElementById('timerDisplay').textContent = m + ":" + s;
+  }
+
+  function startTimer(){
+    if(timerInterval) return;
+    timerInterval = setInterval(() => {
+      if(remaining > 0){
+        remaining--;
+        updateDisplay();
+      } else {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }, 1000);
+  }
+
+  function pauseTimer(){
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  function resetTimer(){
+    clearInterval(timerInterval);
+    timerInterval = null;
+    remaining = totalSeconds;
+    updateDisplay();
+  }
+
+  updateDisplay();
+</script>
+
+</body>
+</html>
